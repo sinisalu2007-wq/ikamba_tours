@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Check Booking Status{% endblock %}
+
+{% block content %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Track Your Trip</div>
+            <h2 class="section-title">Check Booking Status</h2>
+            <p class="section-desc">Enter your booking reference code and email to check the current status of your reservation.</p>
+        </div>
+
+        {% if found and booking %}
+        <div class="status-card">
+            <div class="confirmation-icon">&#128203;</div>
+            <h2>Booking Found</h2>
+            <div class="ref-code">{{ booking.ref_code }}</div>
+
+            <div class="status-badge {{ booking.status|lower }}">{{ booking.status }}</div>
+
+            <div class="confirmation-details">
+                <p><strong>Package:</strong> {{ booking.package_title }}</p>
+                <p><strong>Traveler:</strong> {{ booking.full_name }}</p>
+                <p><strong>Travel Date:</strong> {{ booking.travel_date }}</p>
+                <p><strong>Guests:</strong> {{ booking.num_guests }}</p>
+                <p><strong>Phone:</strong> {{ booking.phone }}</p>
+                {% if booking.special_notes %}
+                <p><strong>Notes:</strong> {{ booking.special_notes }}</p>
+                {% endif %}
+            </div>
+
+            {% if booking.status == 'Pending' %}
+            <p style="color: var(--savanna-dark); font-size: 0.9rem;">Your booking is being reviewed. We'll confirm shortly.</p>
+            {% elif booking.status == 'Confirmed' %}
+            <p style="color: var(--green); font-size: 0.9rem;">Your booking is confirmed! We'll contact you with details soon.</p>
+            {% elif booking.status == 'Cancelled' %}
+            <p style="color: var(--red); font-size: 0.9rem;">This booking has been cancelled. Please contact us for assistance.</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="status-card">
+            <h2>Look Up Your Booking</h2>
+            <form method="post" action="{{ url_for('booking_status') }}">
+                <div class="form-group">
+                    <label for="ref_code">Booking Reference Code</label>
+                    <input type="text" id="ref_code" name="ref_code" required placeholder="e.g. IKB-123456" style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="sarah@example.com">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Check Status</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

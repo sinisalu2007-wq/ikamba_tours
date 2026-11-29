@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1504598318550-17eba1008af6?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+        <div class="section-label" style="color: var(--savanna);"><i class="fa-solid fa-envelope"></i> Get in Touch</div>
+        <h1 class="page-hero-title">Contact Us</h1>
+        <p class="page-hero-subtitle">Have a question or an idea for your trip? Send us a note and tell us what you have in mind.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="about-grid">
+            <div class="about-info">
+                <h3>Contact Information</h3>
+                <p style="margin-bottom: 24px;">We're based in Kigali and happy to hear what you'd like to explore in Rwanda.</p>
+
+                <p><strong style="color: var(--savanna);"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Office Address:</strong></p>
+                <p>{{ settings.address }}</p>
+
+                <p style="margin-top: 16px;"><strong style="color: var(--savanna);"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone:</strong></p>
+                <p>{{ settings.phone }}</p>
+
+                <p style="margin-top: 16px;"><strong style="color: var(--savanna);"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email:</strong></p>
+                <p>{{ settings.email }}</p>
+
+                <hr style="border-color: rgba(255,255,255,0.15); margin: 24px 0;">
+
+                <h3>Planning a Visit?</h3>
+                <p>Share your travel dates, the places you hope to see and any questions you would like us to answer.</p>
+
+                <hr style="border-color: rgba(255,255,255,0.15); margin: 24px 0;">
+
+                <h3>Quick Links</h3>
+                <p><a href="{{ url_for('packages') }}" style="color: var(--savanna);">Browse Tour Packages</a></p>
+                <p><a href="{{ url_for('booking') }}" style="color: var(--savanna);">Book a Safari</a></p>
+                <p><a href="{{ url_for('booking_status') }}" style="color: var(--savanna);">Check Booking Status</a></p>
+            </div>
+
+            <div class="contact-form-card">
+                <h3>Send Us a Message</h3>
+                {% if sent %}
+                <div class="flash flash-success" style="margin-bottom: 20px;">Thank you for getting in touch. Your message has been received.</div>
+                {% endif %}
+                <form method="post" action="{{ url_for('contact') }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="e.g. Question about Gorilla Trek">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you plan your Rwanda safari..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

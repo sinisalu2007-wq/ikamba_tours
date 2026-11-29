@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Manage Inquiries{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{{ url_for('admin_dashboard') }}">&#128200; Dashboard</a>
+        <a href="{{ url_for('admin_packages') }}">&#127796; Tour Packages</a>
+        <a href="{{ url_for('admin_bookings') }}">&#128196; Bookings</a>
+        <a href="{{ url_for('admin_inquiries') }}" class="active">&#9993; Inquiries</a>
+        <a href="{{ url_for('admin_settings') }}">&#9881; Settings</a>
+        <a href="{{ url_for('index') }}" style="margin-top: 20px;">&#127760; View Site</a>
+        <a href="{{ url_for('admin_logout') }}">&#128683; Logout</a>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-header">
+            <h1>Contact Inquiries</h1>
+        </div>
+
+        {% if inquiries %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in inquiries %}
+                <tr style="{% if not q.is_read %}background: #FFFDE7;{% endif %}">
+                    <td><strong>{{ q.name }}</strong></td>
+                    <td>{{ q.email }}</td>
+                    <td>{{ q.subject }}</td>
+                    <td style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ q.message }}</td>
+                    <td>{{ q.created_at[:10] }}</td>
+                    <td>
+                        {% if q.is_read %}
+                        <span class="status-badge confirmed" style="font-size: 0.75rem; padding: 4px 12px;">Read</span>
+                        {% else %}
+                        <span class="status-badge pending" style="font-size: 0.75rem; padding: 4px 12px;">Unread</span>
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        {% if not q.is_read %}
+                        <form method="post" action="{{ url_for('admin_inquiry_read', inquiry_id=q.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-outline btn-sm">Mark Read</button>
+                        </form>
+                        {% endif %}
+                        <form method="post" action="{{ url_for('admin_inquiry_delete', inquiry_id=q.id) }}" style="display: inline; margin-left: 6px;" onsubmit="return confirm('Delete this inquiry?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <h3>No inquiries yet</h3>
+            <p>Inquiries from the contact form will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

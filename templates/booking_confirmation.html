@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Booking Request Received{% endblock %}
+
+{% block content %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="confirmation-card">
+            <div class="confirmation-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Your Booking Request Is In</h2>
+            <p>Thank you, <strong>{{ full_name }}</strong>. We’ve saved your request and will review the details.</p>
+
+            <div class="ref-code">{{ ref_code }}</div>
+            <p style="font-size: 0.9rem; color: var(--slate);">Please save this reference code to check your booking status later.</p>
+
+            <div class="confirmation-details">
+                <p><i class="fa-solid fa-route"></i> <strong>Package:</strong> {{ package_title }}</p>
+                <p><i class="fa-regular fa-calendar"></i> <strong>Travel Date:</strong> {{ travel_date }}</p>
+                <p><i class="fa-solid fa-user-group"></i> <strong>Guests:</strong> {{ num_guests }}</p>
+                <p><i class="fa-regular fa-envelope"></i> <strong>Email:</strong> {{ email }}</p>
+                <p><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> {{ phone }}</p>
+                <p><i class="fa-solid fa-earth-africa"></i> <strong>Nationality:</strong> {{ nationality }}</p>
+                <p><i class="fa-solid fa-cake-candles"></i> <strong>Age:</strong> {{ age }}</p>
+                <p><i class="fa-solid fa-venus-mars"></i> <strong>Sex:</strong> {{ sex }}</p>
+                <p>
+                    <i class="fa-solid fa-credit-card"></i> <strong>Payment Method:</strong>
+                    {% if payment_method == 'Bank Transfer' %}Bank Transfer
+                    {% elif payment_method == 'Mobile Money' %}Mobile Money (MoMo)
+                    {% endif %}
+                </p>
+                <p><i class="fa-solid fa-receipt"></i> <strong>Payment Status:</strong>
+                    <span class="payment-status-badge status-unpaid">Unpaid</span>
+                </p>
+                {% if special_notes %}
+                <p><i class="fa-regular fa-comment"></i> <strong>Notes:</strong> {{ special_notes }}</p>
+                {% endif %}
+                <p><i class="fa-solid fa-circle-info"></i> <strong>Booking Status:</strong> <span style="color: var(--savanna-dark); font-weight: 600;">Pending</span></p>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="payment-instructions">
+                <h3><i class="fa-solid fa-money-bill-wave"></i> Payment Instructions</h3>
+                {% if payment_method == 'Bank Transfer' %}
+                <div class="payment-detail-box">
+                    <h4><i class="fa-solid fa-building-columns"></i> Bank Transfer Details</h4>
+                    <p><strong>Bank Name:</strong> [Bank Name]</p>
+                    <p><strong>Account Name:</strong> Ikamba Tours & Travel Agency</p>
+                    <p><strong>Account Number:</strong> [Account Number]</p>
+                    <p><strong>Branch:</strong> Kigali, Rwanda</p>
+                    <p><strong>SWIFT/BIC:</strong> [SWIFT Code]</p>
+                    <p class="payment-note"><i class="fa-solid fa-circle-info"></i> Please use your booking reference <strong>{{ ref_code }}</strong> as payment description. Send proof of payment to {{ settings.email }}.</p>
+                </div>
+                {% elif payment_method == 'Mobile Money' %}
+                <div class="payment-detail-box">
+                    <h4><i class="fa-solid fa-mobile-screen"></i> Mobile Money Payment</h4>
+                    <p><strong>MTN MoMo Number:</strong> [MoMo Number]</p>
+                    <p><strong>Airtel Money Number:</strong> [Airtel Number]</p>
+                    <p><strong>Account Name:</strong> Ikamba Tours & Travel Agency</p>
+                    <p class="payment-note"><i class="fa-solid fa-circle-info"></i> Dial the appropriate MoMo code, select "Send Money," enter the number above, and use your booking reference <strong>{{ ref_code }}</strong> as message. Share the transaction SMS or screenshot with us.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--slate); margin-bottom: 20px;"><i class="fa-solid fa-clock"></i> Your request is pending review. Use the reference code above to check its status.</p>
+
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('booking_status') }}" class="btn btn-outline"><i class="fa-solid fa-magnifying-glass"></i> Check Booking Status</a>
+                <a href="{{ url_for('packages') }}" class="btn btn-primary"><i class="fa-solid fa-list"></i> Browse More Packages</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

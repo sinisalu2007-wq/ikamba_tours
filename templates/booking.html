@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Book Your Safari{% endblock %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1549366021-9f761d450615?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+        <div class="section-label" style="color: var(--savanna);"><i class="fa-solid fa-calendar-check"></i> Reservations</div>
+        <h1 class="page-hero-title">Book Your Rwanda Safari</h1>
+        <p class="page-hero-subtitle">Share your preferred dates and the trip you have in mind. We’ll review your request and follow up using the contact details you provide.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="about-grid">
+            <div class="about-info">
+                <h3>Tour Information</h3>
+                <p>After you submit the form, you’ll receive a reference for your request. The team can then review your dates and discuss availability and next steps with you.</p>
+                <p style="margin-top: 20px;"><strong style="color: var(--savanna);">What happens next:</strong></p>
+                <p>1. We review your preferred travel dates and trip details.</p>
+                <p>2. We contact you using the details in your request.</p>
+                <p>3. We discuss availability and any arrangements needed.</p>
+                <p>4. You can check your request using its reference code.</p>
+                <hr style="border-color: rgba(255,255,255,0.15); margin: 20px 0;">
+                <p><strong>Contact:</strong></p>
+                <p>{{ settings.phone }}</p>
+                <p>{{ settings.email }}</p>
+                <p>{{ settings.address }}</p>
+            </div>
+
+            <div class="contact-form-card">
+                <h3>Booking Form</h3>
+                {% if error %}
+                <div class="flash flash-error" style="margin-bottom: 20px;">Please fill in all required fields.</div>
+                {% endif %}
+                <form method="post" action="{{ url_for('booking') }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full_name">Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" required placeholder="e.g. Sarah Jenkins">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="sarah@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 555 234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="travel_date">Preferred Travel Date *</label>
+                            <input type="date" id="travel_date" name="travel_date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="package_id">Select Safari Package *</label>
+                        <select id="package_id" name="package_id" required>
+                            <option value="">-- Choose a package --</option>
+                            {% for pkg in packages %}
+                            <option value="{{ pkg.id }}" {% if selected_package_id and selected_package_id == pkg.id %}selected{% endif %}>
+                                {{ pkg.title }} ({{ pkg.duration_days }} days — ${{ "%.0f"|format(pkg.price) }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <input type="hidden" name="package_title" id="package_title" value="{{ selected_package_title }}">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nationality">Nationality *</label>
+                            <input type="text" id="nationality" name="nationality" required placeholder="e.g. British, American, Kenyan">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" required min="1" max="120" placeholder="e.g. 30">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sex">Sex *</label>
+                            <select id="sex" name="sex" required>
+                                <option value="">-- Select --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="num_guests">Number of Guests</label>
+                            <input type="number" id="num_guests" name="num_guests" min="1" max="30" value="2">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="special_notes">Special Notes</label>
+                        <input type="text" id="special_notes" name="special_notes" placeholder="Dietary needs, flight info, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Payment Method *</label>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="Bank Transfer" checked>
+                                <div class="payment-option-content">
+                                    <div class="payment-option-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+                                    <div>
+                                        <strong>Bank Transfer</strong>
+                                        <span>Pay via direct bank transfer to our account</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="Mobile Money">
+                                <div class="payment-option-content">
+                                    <div class="payment-option-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+                                    <div>
+                                        <strong>Mobile Money (MoMo)</strong>
+                                        <span>Pay using MTN MoMo or Airtel Money</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Send Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('package_id').addEventListener('change', function() {
+    var select = document.getElementById('package_title');
+    select.value = this.options[this.selectedIndex].text;
+});
+</script>
+{% endblock %}

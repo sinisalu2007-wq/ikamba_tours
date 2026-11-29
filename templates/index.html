@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Homepage Hero -->
+<section class="hero-banner" aria-labelledby="hero-title">
+    <div class="container hero-banner-inner">
+        <div class="hero-banner-content fade-in">
+            <div class="hero-text-box">
+                <span class="hero-subtitle"><i class="fa-solid fa-compass"></i> Discover the Heart of Africa</span>
+                <h1 class="hero-title" id="hero-title">Explore Rwanda's <span class="text-highlight">Wild, Beautiful Side</span></h1>
+                <p class="hero-desc">From the Nyungwe canopy walk and mountain gorilla forests to Akagera safaris and Kigali, discover Rwanda with a local team.</p>
+                <div class="hero-btns">
+                    <a href="{{ url_for('packages') }}" class="btn btn-primary btn-lg">Explore Safaris</a>
+                    <a href="{{ url_for('booking') }}" class="btn btn-outline btn-lg">Plan Your Trip</a>
+                </div>
+                <p class="hero-local-note"><i class="fa-solid fa-location-dot"></i> Locally based in Kigali · Journeys across Rwanda</p>
+            </div>
+        </div>
+        <figure class="hero-banner-visual fade-in-up">
+            <div class="hero-image-frame">
+                <img src="{{ url_for('static', filename='ikamba-hero.jpeg') }}" alt="Nyungwe canopy walkway above a misty rainforest, with Rwanda's mountain scenery and wildlife" fetchpriority="high">
+            </div>
+            <figcaption class="hero-visual-caption">
+                <span class="hero-caption-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                <span class="hero-caption-copy">
+                    <strong>Nature, culture &amp; adventure</strong>
+                    <small>One remarkable country, a thousand ways to explore.</small>
+                </span>
+                <i class="fa-solid fa-arrow-right hero-caption-arrow" aria-hidden="true"></i>
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- Our Services Section -->
+<section class="section section-alt services-section" id="services">
+    <div class="section-bg-overlay savanna-bg"></div>
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label"><i class="fa-solid fa-compass"></i> What We Offer</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-desc">From wildlife and forest walks to Kigali visits and travel support, we help you plan a Rwanda trip that feels like your own.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-paw"></i></div>
+                <h3>Wildlife Safaris</h3>
+                <p>Take in Rwanda's open plains and varied wildlife on a guided game drive, with time to watch the landscape unfold around you.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-person-hiking"></i></div>
+                <h3>Gorilla Trekking</h3>
+                <p>Walk the forested slopes of Volcanoes National Park on a guided trek to see a mountain gorilla family, subject to permits and park arrangements.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-city"></i></div>
+                <h3>Kigali City Tours</h3>
+                <p>Discover Kigali through its memorial, markets, galleries and neighbourhoods, with an itinerary shaped around your interests.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-masks-theater"></i></div>
+                <h3>Cultural Tourism</h3>
+                <p>Make room for local stories, music, craft and community visits as you learn about Rwanda's living culture.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-hotel"></i></div>
+                <h3>Hotel Booking &amp; Accommodation</h3>
+                <p>Explore accommodation options around Rwanda and choose a stay that suits your route, comfort and budget.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-car"></i></div>
+                <h3>Airport Transfers &amp; Car Hire</h3>
+                <p>Arrange airport transfers or a vehicle for your trip, with pickup details and preferred stops discussed in advance.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                <h3>Hiking &amp; Adventure Tours</h3>
+                <p>Choose from mountain trails, forest walks and the Nyungwe canopy walkway for a closer look at Rwanda's landscapes.</p>
+            </div>
+            <div class="service-card fade-in-up">
+                <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Conference &amp; Corporate Tourism</h3>
+                <p>Bring a work gathering to Rwanda with help planning meeting time, shared activities and room to explore.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- National Parks Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label"><i class="fa-solid fa-tree"></i> Explore Rwanda</div>
+            <h2 class="section-title">Four Iconic Parks, One Unforgettable Country</h2>
+            <p class="section-desc">From open savanna to mountain forests, each park offers a different view of Rwanda. Choose one region or combine destinations into a longer itinerary.</p>
+        </div>
+        <div class="parks-grid">
+            <a href="{{ url_for('packages') }}?park=Volcanoes National Park" class="park-card fade-in-up">
+                <div class="park-img volcanoes"></div>
+                <div class="park-card-overlay">
+                    <div class="park-icon volcanoes"><i class="fa-solid fa-volcano"></i></div>
+                    <h3>Volcanoes National Park</h3>
+                    <p>Misty Virunga slopes, mountain gorilla trekking, golden monkey tracking and highland trails.</p>
+                    <span class="park-link"><i class="fa-solid fa-arrow-right"></i> View Volcanoes Tours</span>
+                </div>
+            </a>
+            <a href="{{ url_for('packages') }}?park=Akagera National Park" class="park-card fade-in-up">
+                <div class="park-img akagera"></div>
+                <div class="park-card-overlay">
+                    <div class="park-icon akagera"><i class="fa-solid fa-hippo"></i></div>
+                    <h3>Akagera National Park</h3>
+                    <p>Open plains, lakes and wetlands make a striking setting for game drives and a Lake Ihema boat trip.</p>
+                    <span class="park-link"><i class="fa-solid fa-arrow-right"></i> View Akagera Tours</span>
+                </div>
+            </a>
+            <a href="{{ url_for('packages') }}?park=Nyungwe National Park" class="park-card fade-in-up">
+                <div class="park-img nyungwe"></div>
+                <div class="park-card-overlay">
+                    <div class="park-icon nyungwe"><i class="fa-solid fa-tree"></i></div>
+                    <h3>Nyungwe National Park</h3>
+                    <p>A montane rainforest known for chimpanzee tracking, forest trails and a canopy walkway high above the trees.</p>
+                    <span class="park-link"><i class="fa-solid fa-arrow-right"></i> View Nyungwe Tours</span>
+                </div>
+            </a>
+            <a href="{{ url_for('packages') }}?park=Gishwati-Mukura National Park" class="park-card fade-in-up">
+                <div class="park-img gishwati"></div>
+                <div class="park-card-overlay">
+                    <div class="park-icon gishwati"><i class="fa-solid fa-water"></i></div>
+                    <h3>Gishwati-Mukura National Park</h3>
+                    <p>A western forest landscape with primate habitat, conservation stories and routes towards Lake Kivu.</p>
+                    <span class="park-link"><i class="fa-solid fa-arrow-right"></i> View Gishwati Tours</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Packages Section -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label"><i class="fa-solid fa-route"></i> Our Packages</div>
+            <h2 class="section-title">Popular Rwanda Safari Packages</h2>
+            <p class="section-desc">Check each itinerary for its inclusions, exclusions and travel details, then choose the experience that fits your plans.</p>
+        </div>
+        <div class="packages-grid">
+            {% for pkg in packages %}
+            <div class="package-card fade-in-up">
+                <div class="package-header {% if 'Volcanoes' in pkg.park_name %}volcanoes{% elif 'Akagera' in pkg.park_name %}akagera{% elif 'Nyungwe' in pkg.park_name %}nyungwe{% elif 'Gishwati' in pkg.park_name %}gishwati{% else %}volcanoes{% endif %}">
+                    <div class="package-badges">
+                        <span class="package-park-badge"><i class="fa-solid fa-map-pin"></i> {{ pkg.park_name }}</span>
+                        <span class="package-duration-badge"><i class="fa-regular fa-clock"></i> {{ pkg.duration_days }} Day{{ 's' if pkg.duration_days > 1 else '' }}</span>
+                    </div>
+                    <h3>{{ pkg.title }}</h3>
+                </div>
+                <div class="package-body">
+                    <p>{{ pkg.description }}</p>
+                </div>
+                <div class="package-footer">
+                    <div class="package-price">${{ "%.0f"|format(pkg.price) }} <span>/ person</span></div>
+                    <div class="package-actions">
+                        <a href="{{ url_for('package_detail', package_id=pkg.id) }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> Details</a>
+                        <a href="{{ url_for('booking', package_id=pkg.id) }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-check"></i> Book</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-6">
+            <a href="{{ url_for('packages') }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-list"></i> View All Packages</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="section why-choose-us">
+    <div class="why-bg"></div>
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label" style="color: var(--savanna);"><i class="fa-solid fa-shield-halved"></i> Why Book With Us</div>
+            <h2 class="section-title" style="color: var(--white);">Plan Your Rwanda Visit With a Local Team</h2>
+            <p class="section-desc" style="color: rgba(255,255,255,0.75);">Tell us what you hope to see and how you like to travel. We’ll help you compare routes, dates and experiences.</p>
+        </div>
+        <div class="parks-grid">
+            <div class="park-card why-card fade-in-up">
+                <div class="park-icon why-icon"><i class="fa-solid fa-lock"></i></div>
+                <h3 style="color: var(--white);">Permit Planning</h3>
+                <p style="color: rgba(255,255,255,0.7);">We’ll help you understand permit requirements and plan around availability for your preferred dates.</p>
+            </div>
+            <div class="park-card why-card fade-in-up">
+                <div class="park-icon why-icon"><i class="fa-solid fa-truck-monster"></i></div>
+                <h3 style="color: var(--white);">Transport for Your Route</h3>
+                <p style="color: rgba(255,255,255,0.7);">Discuss transfer and vehicle options to suit the destinations on your itinerary.</p>
+            </div>
+            <div class="park-card why-card fade-in-up">
+                <div class="park-icon why-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <h3 style="color: var(--white);">Local Perspective</h3>
+                <p style="color: rgba(255,255,255,0.7);">Learn about the landscapes, wildlife and culture you encounter along the way.</p>
+            </div>
+            <div class="park-card why-card fade-in-up">
+                <div class="park-icon why-icon"><i class="fa-solid fa-clipboard-list-check"></i></div>
+                <h3 style="color: var(--white);">Thoughtful Itineraries</h3>
+                <p style="color: rgba(255,255,255,0.7);">Share your dates, interests and budget so we can discuss a route that works for you.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+    <div class="section-bg-overlay rainforest-bg"></div>
+    <div class="container text-center">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Ready to Explore Rwanda?</h2>
+            <p class="section-desc">Tell us what you would like to see in Rwanda, and we’ll help you take the next step in planning.</p>
+        </div>
+        <div class="cta-actions fade-in-up">
+            <a href="{{ url_for('booking') }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-calendar-check"></i> Book Your Safari Now</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline btn-lg"><i class="fa-solid fa-envelope"></i> Contact Our Team</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

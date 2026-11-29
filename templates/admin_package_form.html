@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if package else 'New' }} Tour Package{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{{ url_for('admin_dashboard') }}">&#128200; Dashboard</a>
+        <a href="{{ url_for('admin_packages') }}" class="active">&#127796; Tour Packages</a>
+        <a href="{{ url_for('admin_bookings') }}">&#128196; Bookings</a>
+        <a href="{{ url_for('admin_inquiries') }}">&#9993; Inquiries</a>
+        <a href="{{ url_for('admin_settings') }}">&#9881; Settings</a>
+        <a href="{{ url_for('index') }}" style="margin-top: 20px;">&#127760; View Site</a>
+        <a href="{{ url_for('admin_logout') }}">&#128683; Logout</a>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-header">
+            <h1>{{ 'Edit Package' if package else 'New Tour Package' }}</h1>
+            <a href="{{ url_for('admin_packages') }}" class="btn btn-outline btn-sm">Back to Packages</a>
+        </div>
+
+        <div class="admin-card">
+            <form method="post" action="{{ url_for('admin_package_edit', package_id=package.id) if package else url_for('admin_package_new') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Package Title *</label>
+                        <input type="text" id="title" name="title" required value="{{ package.title if package else '' }}" placeholder="e.g. 3-Day Gorilla Trek">
+                    </div>
+                    <div class="form-group">
+                        <label for="park_name">Park Name *</label>
+                        <select id="park_name" name="park_name" required>
+                            <option value="">-- Select Park --</option>
+                            <option value="Volcanoes National Park" {% if package and package.park_name == 'Volcanoes National Park' %}selected{% endif %}>Volcanoes National Park</option>
+                            <option value="Akagera National Park" {% if package and package.park_name == 'Akagera National Park' %}selected{% endif %}>Akagera National Park</option>
+                            <option value="Nyungwe National Park" {% if package and package.park_name == 'Nyungwe National Park' %}selected{% endif %}>Nyungwe National Park</option>
+                            <option value="Gishwati-Mukura National Park" {% if package and package.park_name == 'Gishwati-Mukura National Park' %}selected{% endif %}>Gishwati-Mukura National Park</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration_days">Duration (Days)</label>
+                        <input type="number" id="duration_days" name="duration_days" min="1" value="{{ package.duration_days if package else 1 }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price (USD)</label>
+                        <input type="number" id="price" name="price" min="0" step="0.01" value="{{ package.price if package else 0 }}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Overview of the tour experience...">{{ package.description if package else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="itinerary">Day-by-Day Itinerary</label>
+                    <textarea id="itinerary" name="itinerary" rows="6" placeholder="Day 1: Description&#10;Day 2: Description&#10;Day 3: Description">{{ package.itinerary if package else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="included">What's Included (comma-separated)</label>
+                    <textarea id="included" name="included" rows="3" placeholder="Park permit, Transport, Meals, Guide...">{{ package.included if package else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="excluded">What's Excluded (comma-separated)</label>
+                    <textarea id="excluded" name="excluded" rows="3" placeholder="Flights, Visa, Tips, Insurance...">{{ package.excluded if package else '' }}</textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="active" name="active" {% if not package or package.active %}checked{% endif %} style="width: auto;">
+                    <label for="active" style="margin: 0; text-transform: none; font-size: 0.95rem;">Package is Active (visible on website)</label>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">{{ 'Update Package' if package else 'Create Package' }}</button>
+                    <a href="{{ url_for('admin_packages') }}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

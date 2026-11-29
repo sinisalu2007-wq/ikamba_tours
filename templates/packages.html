@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Tour Packages{% endblock %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+        <div class="section-label" style="color: var(--savanna);"><i class="fa-solid fa-route"></i> Our Packages</div>
+        <h1 class="page-hero-title">Rwanda Tours &amp; Experiences</h1>
+        <p class="page-hero-subtitle">Explore wildlife, forest, culture and city experiences across Rwanda, then filter the options by destination.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Filters -->
+        <div class="filters-bar">
+            <div class="filter-group">
+                <a href="{{ url_for('packages') }}" class="filter-btn {% if not active_park %}active{% endif %}">All Parks</a>
+                {% for park in parks %}
+                <a href="{{ url_for('packages', park=park.park_name) }}" class="filter-btn {% if active_park == park.park_name %}active{% endif %}">{{ park.park_name }}</a>
+                {% endfor %}
+            </div>
+            <div class="search-box">
+                <form method="get" action="{{ url_for('packages') }}" style="display: contents;">
+                    <input type="text" name="search" placeholder="Search by tour or destination..." value="{{ search }}" aria-label="Search tour packages" />
+                    {% if active_park %}
+                    <input type="hidden" name="park" value="{{ active_park }}" />
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <!-- Packages Grid -->
+        {% if packages %}
+        <div class="packages-grid">
+            {% for pkg in packages %}
+            <div class="package-card fade-in-up">
+                <div class="package-header {% if 'Volcanoes' in pkg.park_name %}volcanoes{% elif 'Akagera' in pkg.park_name %}akagera{% elif 'Nyungwe' in pkg.park_name %}nyungwe{% elif 'Gishwati' in pkg.park_name %}gishwati{% else %}volcanoes{% endif %}">
+                    <div class="package-badges">
+                        <span class="package-park-badge">{{ pkg.park_name }}</span>
+                        <span class="package-duration-badge">{{ pkg.duration_days }} Day{{ 's' if pkg.duration_days > 1 else '' }}</span>
+                    </div>
+                    <h3>{{ pkg.title }}</h3>
+                </div>
+                <div class="package-body">
+                    <p>{{ pkg.description }}</p>
+                </div>
+                <div class="package-footer">
+                    <div class="package-price">${{ "%.0f"|format(pkg.price) }} <span>/ person</span></div>
+                    <div class="package-actions">
+                        <a href="{{ url_for('package_detail', package_id=pkg.id) }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye" aria-hidden="true"></i> Details</a>
+                        <a href="{{ url_for('booking', package_id=pkg.id) }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="{{ url_for('packages', page=page-1, park=active_park, search=search) }}" class="page-link"><i class="fa-solid fa-chevron-left"></i> Previous</a>
+            {% endif %}
+            {% for p in range(1, total_pages + 1) %}
+            <a href="{{ url_for('packages', page=p, park=active_park, search=search) }}" class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+            {% endfor %}
+
+            {% if page < total_pages %}
+            <a href="{{ url_for('packages', page=page+1, park=active_park, search=search) }}" class="page-link">Next <i class="fa-solid fa-chevron-right"></i></a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="empty-state">
+            <h3>No packages found</h3>
+            <p>Try another destination or search term to find a suitable trip.</p>
+            <a href="{{ url_for('packages') }}" class="btn btn-primary mt-4">View All Packages</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

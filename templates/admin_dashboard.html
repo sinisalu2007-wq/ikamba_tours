@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{{ url_for('admin_dashboard') }}" class="active">&#128200; Dashboard</a>
+        <a href="{{ url_for('admin_packages') }}">&#127796; Tour Packages</a>
+        <a href="{{ url_for('admin_bookings') }}">&#128196; Bookings</a>
+        <a href="{{ url_for('admin_inquiries') }}">&#9993; Inquiries</a>
+        <a href="{{ url_for('admin_settings') }}">&#9881; Settings</a>
+        <a href="{{ url_for('index') }}" style="margin-top: 20px;">&#127760; View Site</a>
+        <a href="{{ url_for('admin_logout') }}">&#128683; Logout</a>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-header">
+            <h1><i class="fa-solid fa-gauge-high"></i> Dashboard</h1>
+            <a href="{{ url_for('index') }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> View Website</a>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+                <div class="stat-value">{{ total_packages }}</div>
+                <div class="stat-label">Tour Packages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <div class="stat-value">{{ total_bookings }}</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div class="stat-value">{{ pending_bookings }}</div>
+                <div class="stat-label">Pending Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="stat-value">{{ total_inquiries }}</div>
+                <div class="stat-label">Total Inquiries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-envelope-open"></i></div>
+                <div class="stat-value">{{ unread_inquiries }}</div>
+                <div class="stat-label">Unread Inquiries</div>
+            </div>
+        </div>
+
+        <!-- Payment Status Overview -->
+        <h2 style="color: var(--forest); margin: 24px 0 16px;"><i class="fa-solid fa-money-bill-wave"></i> Payment Status Overview</h2>
+        <div class="admin-stats payment-stats">
+            <div class="stat-card stat-unpaid">
+                <div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                <div class="stat-value">{{ unpaid_count }}</div>
+                <div class="stat-label">Unpaid</div>
+            </div>
+            <div class="stat-card stat-on-way">
+                <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="stat-value">{{ on_way_count }}</div>
+                <div class="stat-label">On the Way</div>
+            </div>
+            <div class="stat-card stat-paid">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="stat-value">{{ paid_count }}</div>
+                <div class="stat-label">Paid</div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--forest); margin-bottom: 16px;">Recent Bookings</h2>
+        {% if recent_bookings %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Ref Code</th>
+                    <th>Name</th>
+                    <th>Nationality</th>
+                    <th>Age</th>
+                    <th>Sex</th>
+                    <th>Package</th>
+                    <th>Date</th>
+                    <th>Guests</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in recent_bookings %}
+                <tr>
+                    <td><strong>{{ b.ref_code }}</strong></td>
+                    <td>{{ b.full_name }}</td>
+                    <td>{{ b.nationality or '-' }}</td>
+                    <td>{{ b.age or '-' }}</td>
+                    <td>{{ b.sex or '-' }}</td>
+                    <td>{{ b.package_title }}</td>
+                    <td>{{ b.travel_date }}</td>
+                    <td>{{ b.num_guests }}</td>
+                    <td>
+                        <span class="status-badge {{ b.status|lower }}" style="font-size: 0.75rem; padding: 4px 12px;">{{ b.status }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <h3>No bookings yet</h3>
+            <p>Bookings will appear here when customers submit the booking form.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

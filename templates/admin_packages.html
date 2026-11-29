@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Manage Tour Packages{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{{ url_for('admin_dashboard') }}">&#128200; Dashboard</a>
+        <a href="{{ url_for('admin_packages') }}" class="active">&#127796; Tour Packages</a>
+        <a href="{{ url_for('admin_bookings') }}">&#128196; Bookings</a>
+        <a href="{{ url_for('admin_inquiries') }}">&#9993; Inquiries</a>
+        <a href="{{ url_for('admin_settings') }}">&#9881; Settings</a>
+        <a href="{{ url_for('index') }}" style="margin-top: 20px;">&#127760; View Site</a>
+        <a href="{{ url_for('admin_logout') }}">&#128683; Logout</a>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-header">
+            <h1>Tour Packages</h1>
+            <a href="{{ url_for('admin_package_new') }}" class="btn btn-primary btn-sm">+ Add New Package</a>
+        </div>
+
+        {% if packages %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Park</th>
+                    <th>Days</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pkg in packages %}
+                <tr>
+                    <td><strong>{{ pkg.title }}</strong></td>
+                    <td>{{ pkg.park_name }}</td>
+                    <td>{{ pkg.duration_days }}</td>
+                    <td>${{ "%.0f"|format(pkg.price) }}</td>
+                    <td>
+                        {% if pkg.active %}
+                        <span class="status-badge confirmed" style="font-size: 0.75rem; padding: 4px 12px;">Active</span>
+                        {% else %}
+                        <span class="status-badge cancelled" style="font-size: 0.75rem; padding: 4px 12px;">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        <a href="{{ url_for('admin_package_edit', package_id=pkg.id) }}" class="btn btn-outline btn-sm">Edit</a>
+                        <form method="post" action="{{ url_for('admin_package_delete', package_id=pkg.id) }}" style="display: inline;" onsubmit="return confirm('Delete this package?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <h3>No packages yet</h3>
+            <p>Create your first tour package to get started.</p>
+            <a href="{{ url_for('admin_package_new') }}" class="btn btn-primary mt-4">+ Add New Package</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

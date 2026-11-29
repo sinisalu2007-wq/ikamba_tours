@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ package.title }}{% endblock %}
+
+{% block content %}
+<section class="detail-hero {% if 'Volcanoes' in package.park_name %}detail-hero-volcanoes{% elif 'Akagera' in package.park_name %}detail-hero-akagera{% elif 'Nyungwe' in package.park_name %}detail-hero-nyungwe{% elif 'Gishwati' in package.park_name %}detail-hero-gishwati{% else %}detail-hero-rwanda{% endif %}">
+    <div class="container">
+        <span class="package-park-badge" style="background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 50px; font-size: 0.8rem; display: inline-block; margin-bottom: 12px;">{{ package.park_name }}</span>
+        <h1>{{ package.title }}</h1>
+        <div class="detail-meta">
+            <span class="detail-meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ package.duration_days }} Day{{ 's' if package.duration_days > 1 else '' }}</span>
+            <span class="detail-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ package.park_name }}</span>
+        </div>
+        <div class="detail-price">${{ "%.0f"|format(package.price) }} <span>/ person</span></div>
+    </div>
+</section>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-grid">
+            <div>
+                <div class="detail-section">
+                    <h2>Overview</h2>
+                    <p>{{ package.description }}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Day-by-Day Itinerary</h2>
+                    {% for day in package.itinerary.split('\n') %}
+                    {% if day.strip() %}
+                    <div class="itinerary-day">
+                        {% set parts = day.split(':', 1) %}
+                        <h4>{{ parts[0] }}</h4>
+                        <p>{{ parts[1].strip() if parts|length > 1 else day }}</p>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="detail-section">
+                    <h2>What's Included &amp; Excluded</h2>
+                    <div class="included-excluded">
+                        <div class="included-list">
+                            <h4>Included</h4>
+                            <ul>
+                                {% for item in package.included.split(',') %}
+                                <li>{{ item.strip() }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="excluded-list">
+                            <h4>Excluded</h4>
+                            <ul>
+                                {% for item in package.excluded.split(',') %}
+                                <li>{{ item.strip() }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-sidebar">
+                <div class="booking-card">
+                    <h3>Book This Tour</h3>
+                    <div class="price">${{ "%.0f"|format(package.price) }} <span>/ person</span></div>
+                    <p style="font-size: 0.9rem; color: var(--slate); margin-bottom: 20px;">{{ package.duration_days }} Day{{ 's' if package.duration_days > 1 else '' }} adventure in {{ package.park_name }}</p>
+                    <a href="{{ url_for('booking', package_id=package.id) }}" class="btn btn-primary btn-block"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book This Tour</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline btn-block mt-2"><i class="fa-regular fa-comments" aria-hidden="true"></i> Ask a Question</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

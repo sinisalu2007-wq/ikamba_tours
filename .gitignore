@@ -1,0 +1,16 @@
+.DS_Store
+.junie/
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+ikamba_tours.db*
+*.sqlite
+*.sqlite3
+instance/
+*.log

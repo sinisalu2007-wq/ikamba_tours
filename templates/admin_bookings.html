@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{{ url_for('admin_dashboard') }}">&#128200; Dashboard</a>
+        <a href="{{ url_for('admin_packages') }}">&#127796; Tour Packages</a>
+        <a href="{{ url_for('admin_bookings') }}" class="active">&#128196; Bookings</a>
+        <a href="{{ url_for('admin_inquiries') }}">&#9993; Inquiries</a>
+        <a href="{{ url_for('admin_settings') }}">&#9881; Settings</a>
+        <a href="{{ url_for('index') }}" style="margin-top: 20px;">&#127760; View Site</a>
+        <a href="{{ url_for('admin_logout') }}">&#128683; Logout</a>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-header">
+            <h1>Bookings</h1>
+        </div>
+
+        <div class="filter-group mb-6">
+            <a href="{{ url_for('admin_bookings') }}" class="filter-btn {% if not active_status %}active{% endif %}">All</a>
+            <a href="{{ url_for('admin_bookings', status='Pending') }}" class="filter-btn {% if active_status == 'Pending' %}active{% endif %}">Pending</a>
+            <a href="{{ url_for('admin_bookings', status='Confirmed') }}" class="filter-btn {% if active_status == 'Confirmed' %}active{% endif %}">Confirmed</a>
+            <a href="{{ url_for('admin_bookings', status='Cancelled') }}" class="filter-btn {% if active_status == 'Cancelled' %}active{% endif %}">Cancelled</a>
+        </div>
+
+        {% if bookings %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Ref Code</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Nationality</th>
+                    <th>Age</th>
+                    <th>Sex</th>
+                    <th>Package</th>
+                    <th>Date</th>
+                    <th>Guests</th>
+                    <th>Payment</th>
+                    <th>Payout</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td><strong>{{ b.ref_code }}</strong></td>
+                    <td>{{ b.full_name }}</td>
+                    <td>{{ b.email }}</td>
+                    <td>{{ b.phone }}</td>
+                    <td>{{ b.nationality or '-' }}</td>
+                    <td>{{ b.age or '-' }}</td>
+                    <td>{{ b.sex or '-' }}</td>
+                    <td>{{ b.package_title }}</td>
+                    <td>{{ b.travel_date }}</td>
+                    <td>{{ b.num_guests }}</td>
+                    <td>
+                        <span class="payment-badge" style="font-size: 0.7rem; padding: 3px 8px;">
+                            {% if b.payment_method == 'Bank Transfer' %}<i class="fa-solid fa-building-columns"></i>
+                            {% elif b.payment_method == 'Mobile Money' %}<i class="fa-solid fa-mobile-screen"></i>
+                            {% endif %}
+                            {{ b.payment_method }}
+                        </span>
+                    </td>
+                    <td>
+                        <form method="post" action="{{ url_for('admin_booking_payment', booking_id=b.id) }}" style="display: inline;">
+                            <select name="payment_status" onchange="this.form.submit()" class="payment-status-select" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 0.75rem;">
+                                <option value="Unpaid" {% if b.payment_status == 'Unpaid' %}selected{% endif %}>Unpaid</option>
+                                <option value="On the Way" {% if b.payment_status == 'On the Way' %}selected{% endif %}>On the Way</option>
+                                <option value="Paid" {% if b.payment_status == 'Paid' %}selected{% endif %}>Paid</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <span class="status-badge {{ b.status|lower }}" style="font-size: 0.75rem; padding: 4px 12px;">{{ b.status }}</span>
+                    </td>
+                    <td class="actions">
+                        <form method="post" action="{{ url_for('admin_booking_update', booking_id=b.id) }}" style="display: inline;">
+                            <select name="status" onchange="this.form.submit()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 0.8rem;">
+                                <option value="Pending" {% if b.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Confirmed" {% if b.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                                <option value="Cancelled" {% if b.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                        </form>
+                        <form method="post" action="{{ url_for('admin_booking_delete', booking_id=b.id) }}" style="display: inline; margin-left: 6px;" onsubmit="return confirm('Delete this booking?');">
+                            <button type="submit" class="btn btn-danger btn-sm" style="padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <h3>No bookings found</h3>
+            <p>{% if active_status %}No bookings with status "{{ active_status }}".{% else %}Bookings will appear here when customers submit the booking form.{% endif %}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+        <div class="section-label" style="color: var(--savanna);"><i class="fa-solid fa-circle-info"></i> Who We Are</div>
+        <h1 class="page-hero-title">About Ikamba Tours</h1>
+        <p class="page-hero-subtitle">Discover the Beauty of Rwanda through its wildlife, landscapes, history and culture.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="about-grid">
+            <div class="about-info">
+                <h3>Our Story</h3>
+                <p>Based in Kigali, Ikamba Tours helps visitors bring together the experiences that make a Rwanda trip memorable: time in the national parks, city visits, cultural stops, accommodation and transport.</p>
+                <p style="margin-top: 16px;">We want planning to feel clear and personal. Tell us where you hope to go, when you plan to travel and what matters to you, and we can discuss an itinerary that fits.</p>
+                <p style="margin-top: 16px;">Whether you have a forest trek in mind or want to see more of Kigali, we hope to help you experience Rwanda at a thoughtful pace and with a genuine sense of place.</p>
+                <hr style="border-color: rgba(255,255,255,0.15); margin: 24px 0;">
+                <h3>Contact Information</h3>
+                <p><strong>Address:</strong> {{ settings.address }}</p>
+                <p><strong>Phone:</strong> {{ settings.phone }}</p>
+                <p><strong>Email:</strong> {{ settings.email }}</p>
+            </div>
+
+            <div>
+                <div class="contact-form-card" style="margin-bottom: 24px;">
+                    <h3>Our National Parks</h3>
+                    <div style="display: grid; gap: 12px;">
+                        <div style="padding: 16px; background: var(--cream); border-radius: var(--radius); border-left: 4px solid var(--forest);">
+                            <strong style="color: var(--forest);">Volcanoes National Park</strong>
+                            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 4px;">Mountain gorilla and golden monkey tracking, with trails beneath the Virunga volcanoes.</p>
+                        </div>
+                        <div style="padding: 16px; background: var(--cream); border-radius: var(--radius); border-left: 4px solid var(--savanna);">
+                            <strong style="color: var(--savanna-dark);">Akagera National Park</strong>
+                            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 4px;">Savanna game drives, Lake Ihema boat trips and a rich variety of wildlife.</p>
+                        </div>
+                        <div style="padding: 16px; background: var(--cream); border-radius: var(--radius); border-left: 4px solid var(--forest);">
+                            <strong style="color: var(--forest);">Nyungwe National Park</strong>
+                            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 4px;">Chimpanzee tracking, the canopy walkway and trails through montane rainforest.</p>
+                        </div>
+                        <div style="padding: 16px; background: var(--cream); border-radius: var(--radius); border-left: 4px solid var(--savanna);">
+                            <strong style="color: var(--savanna-dark);">Gishwati-Mukura National Park</strong>
+                            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 4px;">Forest walks and primate habitats in Rwanda's newest national park.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Our Services</h3>
+                    <div class="about-services-list">
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-paw"></i></span>
+                            <div>
+                                <strong>Wildlife Safaris</strong>
+                                <p>Game drives through Rwanda's varied savanna landscapes.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-person-hiking"></i></span>
+                            <div>
+                                <strong>Gorilla Trekking</strong>
+                                <p>Guided mountain gorilla treks in Volcanoes National Park, subject to permits.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-city"></i></span>
+                            <div>
+                                <strong>Kigali City Tours</strong>
+                                <p>Discover Kigali's markets, memorial and creative spaces.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-masks-theater"></i></span>
+                            <div>
+                                <strong>Cultural Tourism</strong>
+                                <p>Make time for local stories, crafts, music and community visits.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-hotel"></i></span>
+                            <div>
+                                <strong>Hotel Booking &amp; Accommodation</strong>
+                                <p>Accommodation options to suit your route and travel budget.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-car"></i></span>
+                            <div>
+                                <strong>Airport Transfers &amp; Car Hire</strong>
+                                <p>Airport transfers and vehicle options for your journey.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                            <div>
+                                <strong>Hiking &amp; Adventure Tours</strong>
+                                <p>Explore mountain paths, forest trails and the Nyungwe canopy.</p>
+                            </div>
+                        </div>
+                        <div class="about-service-item">
+                            <span class="about-service-icon"><i class="fa-solid fa-briefcase"></i></span>
+                            <div>
+                                <strong>Conference &amp; Corporate Tourism</strong>
+                                <p>Meeting, team-building and incentive-trip planning.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Why Choose Us</h3>
+                    <div style="display: grid; gap: 12px;">
+                        <div style="display: flex; gap: 12px; align-items: start;">
+                            <span style="font-size: 1.3rem;"><i class="fa-solid fa-lock"></i></span>
+                            <div>
+                                <strong style="color: var(--forest);">Permit Planning</strong>
+                                <p style="font-size: 0.9rem; color: var(--slate);">We can help you understand permit requirements and plan around availability.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: start;">
+                            <span style="font-size: 1.3rem;"><i class="fa-solid fa-truck-monster"></i></span>
+                            <div>
+                                <strong style="color: var(--forest);">Transport Options</strong>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Discuss transfer and vehicle options for the places on your itinerary.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: start;">
+                            <span style="font-size: 1.3rem;"><i class="fa-solid fa-user-tie"></i></span>
+                            <div>
+                                <strong style="color: var(--forest);">Local Perspective</strong>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Learn about the landscapes, wildlife and culture you encounter along the way.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: start;">
+                            <span style="font-size: 1.3rem;"><i class="fa-solid fa-earth-africa"></i></span>
+                            <div>
+                                <strong style="color: var(--forest);">Respectful Travel</strong>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Travel thoughtfully around Rwanda's communities and natural places.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
