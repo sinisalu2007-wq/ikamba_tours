@@ -39,8 +39,8 @@ pip3 install -r requirements.txt
 
 ```bash
 export IKAMBA_ADMIN_USERNAME='admin'
-export IKAMBA_ADMIN_PASSWORD='choose-a-unique-strong-password'
-export IKAMBA_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+export IKAMBA_ADMIN_PASSWORD='@Esgasange1'
+export IKAMBA_SECRET_KEY="e85e39919c4caeea886dbb3875871be8d9572ac2846471bf284b74fc8325fb62"
 python3 app.py
 ```
 
